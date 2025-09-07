@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多功能生活助手</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta name="color-scheme" content="light dark">
+</head>
+<body>
+    <header class="app-header">
+        <div class="branding">
+            <div class="logo" aria-hidden="true">★</div>
+            <h1>多功能生活助手</h1>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="主功能切换">
+            <button class="tab active" data-target="#calendar" role="tab" aria-selected="true">日历</button>
+            <button class="tab" data-target="#clock" role="tab" aria-selected="false">时钟</button>
+            <button class="tab" data-target="#countdown" role="tab" aria-selected="false">倒计时</button>
+            <button class="tab" data-target="#calculator" role="tab" aria-selected="false">计算器</button>
+            <button class="tab" data-target="#weather" role="tab" aria-selected="false">天气</button>
+        </nav>
+        <div class="header-actions">
+            <button id="btn-settings" class="ghost">设置</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section id="calendar" class="panel active" role="tabpanel">
+            <div class="panel-header">
+                <h2>日历</h2>
+                <div class="controls">
+                    <button id="prev-month" aria-label="上个月">◀</button>
+                    <div id="current-month" class="month-label">2025 年 1 月</div>
+                    <button id="next-month" aria-label="下个月">▶</button>
+                </div>
+                <div class="segmented">
+                    <button id="toggle-lunar" class="ghost" aria-pressed="false">显示农历</button>
+                </div>
+            </div>
+            <div id="calendar-grid" class="calendar-grid" aria-label="日历网格"></div>
+            <aside class="memo">
+                <h3>备忘录</h3>
+                <div id="memo-date" class="memo-date">请选择日期</div>
+                <textarea id="memo-text" placeholder="在此记录你的备忘...（自动保存）"></textarea>
+            </aside>
+        </section>
+
+        <section id="clock" class="panel" role="tabpanel">
+            <div class="panel-header">
+                <h2>时钟与世界时间</h2>
+            </div>
+            <div class="clock-container">
+                <div class="local-time">
+                    <div id="local-time" class="time-display">00:00:00</div>
+                    <div id="local-date" class="date-display"></div>
+                </div>
+                <div class="world-time">
+                    <div class="world-add">
+                        <input id="world-city" placeholder="输入城市或时区，如 Tokyo / UTC+9" aria-label="添加世界时间">
+                        <button id="add-world" class="primary">添加</button>
+                    </div>
+                    <ul id="world-list" class="world-list" aria-live="polite"></ul>
+                </div>
+                <div class="alarm">
+                    <h3>提醒</h3>
+                    <div class="alarm-form">
+                        <input id="alarm-time" type="time" aria-label="提醒时间">
+                        <input id="alarm-text" type="text" placeholder="提醒内容">
+                        <button id="add-alarm" class="primary">添加提醒</button>
+                    </div>
+                    <ul id="alarm-list" class="alarm-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="countdown" class="panel" role="tabpanel">
+            <div class="panel-header">
+                <h2>上下班倒计时</h2>
+            </div>
+            <div class="countdown-container">
+                <div class="shift-config">
+                    <label>
+                        上班时间
+                        <input id="work-start" type="time" value="09:00">
+                    </label>
+                    <label>
+                        下班时间
+                        <input id="work-end" type="time" value="18:00">
+                    </label>
+                    <button id="save-shift" class="primary">保存</button>
+                </div>
+                <div class="countdown-display">
+                    <div id="time-to-off" class="time-to-off">--:--:--</div>
+                    <div id="countdown-detail" class="countdown-detail">距离下班</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator" class="panel" role="tabpanel">
+            <div class="panel-header">
+                <h2>计算器</h2>
+                <div class="segmented">
+                    <button data-mode="basic" class="seg active">基础</button>
+                    <button data-mode="finance" class="seg">财务</button>
+                    <button data-mode="engineer" class="seg">工程</button>
+                </div>
+            </div>
+            <div id="calc-container" class="calc-container"></div>
+        </section>
+
+        <section id="weather" class="panel" role="tabpanel">
+            <div class="panel-header">
+                <h2>天气与穿搭</h2>
+                <div class="weather-controls">
+                    <input id="city-input" placeholder="输入城市，如 北京">
+                    <button id="fetch-weather" class="primary">查询</button>
+                </div>
+            </div>
+            <div id="weather-today" class="weather-today"></div>
+            <div id="weather-forecast" class="weather-forecast"></div>
+        </section>
+    </main>
+
+    <dialog id="settings-dialog">
+        <form method="dialog" class="settings-form">
+            <h3>设置</h3>
+            <label class="row">
+                主题
+                <select id="theme-select">
+                    <option value="auto">跟随系统</option>
+                    <option value="light">浅色</option>
+                    <option value="dark">深色</option>
+                </select>
+            </label>
+            <menu class="dialog-actions">
+                <button value="cancel" class="ghost">取消</button>
+                <button value="confirm" class="primary">保存</button>
+            </menu>
+        </form>
+    </dialog>
+
+    <footer class="app-footer">
+        <small>© 2025 多功能生活助手</small>
+    </footer>
+
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/storage.js"></script>
+    <script src="scripts/calendar.js"></script>
+    <script src="scripts/clock.js"></script>
+    <script src="scripts/countdown.js"></script>
+    <script src="scripts/calculator.js"></script>
+    <script src="scripts/weather.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
+
+
