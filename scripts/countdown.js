@@ -9,6 +9,15 @@ const CountdownModule = (() => {
     document.getElementById('work-end').value = cfg.end || '18:00';
     document.getElementById('save-shift').addEventListener('click', onSave);
     if(timer) clearInterval(timer);
+    // prepare flip clock container
+    const container = document.getElementById('time-to-off');
+    container.innerHTML = '';
+    container.classList.add('flip-clock');
+    container.appendChild(makeGroup('hour'));
+    container.appendChild(makeSep());
+    container.appendChild(makeGroup('minute'));
+    container.appendChild(makeSep());
+    container.appendChild(makeGroup('second'));
     timer = setInterval(tick, 1000); tick();
   }
 
@@ -40,7 +49,7 @@ const CountdownModule = (() => {
     const h = Math.floor(diff/3600000);
     const m = Math.floor((diff%3600000)/60000);
     const s = Math.floor((diff%60000)/1000);
-    document.getElementById('time-to-off').textContent = `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+    renderFlip(`${pad2(h)}${pad2(m)}${pad2(s)}`);
     document.getElementById('countdown-detail').textContent = label;
   }
 
@@ -51,5 +60,37 @@ const CountdownModule = (() => {
 
   return { init };
 })();
+
+// ---- Flip helpers ----
+function makeDigit(kind){
+  const d = createElement('div', { className:`digit ${kind||''}`.trim() });
+  d.appendChild(createElement('div', { className:'value', text:'0' }));
+  return d;
+}
+function makeGroup(kind){
+  const g = createElement('div', { className:'flip-group' });
+  g.appendChild(makeDigit(kind));
+  g.appendChild(makeDigit(kind));
+  return g;
+}
+function makeSep(){ const s = createElement('div', { className:'sep', text:':' }); return s; }
+
+let lastRendered = '000000';
+function renderFlip(hhmmss){
+  const root = document.getElementById('time-to-off');
+  const digits = root.querySelectorAll('.digit .value');
+  const chars = hhmmss.split('');
+  chars.forEach((ch, i) => {
+    const el = digits[i]; if(!el) return;
+    if(lastRendered[i] !== ch){
+      el.parentElement.classList.remove('flip');
+      // force reflow to restart animation
+      void el.offsetWidth;
+      el.textContent = ch;
+      el.parentElement.classList.add('flip');
+    }
+  });
+  lastRendered = hhmmss;
+}
 
 

@@ -35,10 +35,14 @@
                     <button id="prev-month" aria-label="上个月">◀</button>
                     <div id="current-month" class="month-label">2025 年 1 月</div>
                     <button id="next-month" aria-label="下个月">▶</button>
+                    <button id="go-today" class="ghost">今天</button>
                 </div>
                 <div class="segmented">
                     <button id="toggle-lunar" class="ghost" aria-pressed="false">显示农历</button>
                 </div>
+            </div>
+            <div class="calendar-head" aria-hidden="true">
+                <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
             </div>
             <div id="calendar-grid" class="calendar-grid" aria-label="日历网格"></div>
             <aside class="memo">
@@ -61,6 +65,17 @@
                     <div class="world-add">
                         <input id="world-city" placeholder="输入城市或时区，如 Tokyo / UTC+9" aria-label="添加世界时间">
                         <button id="add-world" class="primary">添加</button>
+                        <select id="world-preset" aria-label="常用城市">
+                            <option value="">常用城市</option>
+                            <option value="北京|8">北京 (UTC+8)</option>
+                            <option value="东京|9">东京 (UTC+9)</option>
+                            <option value="悉尼|10">悉尼 (UTC+10)</option>
+                            <option value="伦敦|0">伦敦 (UTC+0)</option>
+                            <option value="纽约|-5">纽约 (UTC-5)</option>
+                            <option value="洛杉矶|-8">洛杉矶 (UTC-8)</option>
+                            <option value="巴黎|1">巴黎 (UTC+1)</option>
+                        </select>
+                        <button id="add-world-preset" class="ghost">快速添加</button>
                     </div>
                     <ul id="world-list" class="world-list" aria-live="polite"></ul>
                 </div>
@@ -69,6 +84,11 @@
                     <div class="alarm-form">
                         <input id="alarm-time" type="time" aria-label="提醒时间">
                         <input id="alarm-text" type="text" placeholder="提醒内容">
+                        <select id="alarm-repeat" aria-label="重复规则">
+                            <option value="once">一次</option>
+                            <option value="daily">每天</option>
+                            <option value="weekdays">工作日</option>
+                        </select>
                         <button id="add-alarm" class="primary">添加提醒</button>
                     </div>
                     <ul id="alarm-list" class="alarm-list"></ul>

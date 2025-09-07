@@ -42,10 +42,13 @@ body{
 
 /* Calendar */
 .calendar-grid{ display:grid; grid-template-columns: repeat(7, 1fr); gap:8px; }
+.calendar-head{ display:grid; grid-template-columns: repeat(7, 1fr); gap:8px; margin-bottom:6px; color:var(--subtext); }
 .calendar-grid .cell{ border:1px solid var(--border); border-radius:12px; padding:10px; min-height:72px; display:flex; flex-direction:column; gap:6px; }
 .calendar-grid .cell .g-date{ font-weight:600; }
 .calendar-grid .cell .l-date{ font-size:12px; color:var(--subtext); }
 .calendar-grid .cell.selected{ outline:2px solid var(--primary); }
+.calendar-grid .cell.today{ border-color: color-mix(in oklab, var(--accent) 60%, var(--border)); }
+.holiday-badge{ display:inline-block; margin-top:auto; align-self:flex-start; font-size:12px; padding:2px 6px; border-radius:999px; background: color-mix(in oklab, var(--primary) 12%, var(--card)); color: var(--text); border:1px solid var(--border); }
 .memo{ margin-top:12px; display:flex; flex-direction:column; gap:8px; }
 .memo textarea{ width:100%; min-height:100px; border-radius:12px; border:1px solid var(--border); padding:10px; resize:vertical; background: var(--bg); color: var(--text); }
 
@@ -64,7 +67,36 @@ body{
 /* Calculator */
 .calc-container{ display:grid; gap:12px; }
 
-/* Weather */
+/* Countdown colors */
+#countdown .flip-clock .digit.hour .value{ color: #2563eb; }
+#countdown .flip-clock .digit.minute .value{ color: #10b981; }
+#countdown .flip-clock .digit.second .value{ color: #ef4444; }
+
+/* Countdown layout (horizontal) */
+#countdown .flip-clock{ display:flex; align-items:center; gap:8px; }
+#countdown .flip-group{ display:flex; gap:8px; }
+#countdown .digit{
+  display:grid; place-items:center; width:54px; height:72px; border-radius:12px;
+  background: color-mix(in oklab, var(--card) 85%, var(--bg)); border:1px solid var(--border); box-shadow: var(--shadow);
+  perspective: 400px;
+}
+#countdown .digit .value{ font-size:42px; font-weight:800; transform-origin: center top; backface-visibility: hidden; }
+#countdown .sep{ padding:0 6px; font-size:42px; line-height:1; transform: translateY(-4px); }
+
+/* Flip effect */
+#countdown .digit.flip .value{ animation: flipDown 600ms ease both; }
+@keyframes flipDown{
+  0%{ transform: rotateX(0deg); }
+  49%{ transform: rotateX(-90deg); }
+  50%{ transform: rotateX(90deg); }
+  100%{ transform: rotateX(0deg); }
+}
+
+/* 天气模块样式
+   - 包含今日天气和未来一周天气的布局与样式
+   - 主要用于.weather-today 和 .weather-forecast 等相关类
+   - 具体样式见下方 .weather-today、.weather-forecast 等定义
+*/
 .weather-today{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; align-items:center; }
 .weather-forecast{ display:grid; grid-template-columns: repeat(7, 1fr); gap:8px; }
 .weather-forecast .day{ border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center; }

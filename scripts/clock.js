@@ -5,6 +5,8 @@ const ClockModule = (() => {
 
   function init(){
     document.getElementById('add-world').addEventListener('click', onAddWorld);
+    const addPreset = document.getElementById('add-world-preset');
+    if(addPreset){ addPreset.addEventListener('click', onAddWorldPreset); }
     document.getElementById('add-alarm').addEventListener('click', onAddAlarm);
     renderWorldList();
     renderAlarms();
@@ -48,6 +50,14 @@ const ClockModule = (() => {
     renderWorldList();
   }
 
+  function onAddWorldPreset(){
+    const sel = document.getElementById('world-preset');
+    const val = sel.value; if(!val) return;
+    const [label, off] = val.split('|');
+    const list = getWorld(); list.push({ label, offset: Number(off) }); setWorld(list); renderWorldList();
+    sel.value = '';
+  }
+
   function updateWorldTimes(now){
     const list = getWorld();
     const ul = document.getElementById('world-list');
@@ -84,9 +94,10 @@ const ClockModule = (() => {
   function onAddAlarm(){
     const t = document.getElementById('alarm-time').value;
     const text = document.getElementById('alarm-text').value.trim() || '提醒';
+    const repeat = (document.getElementById('alarm-repeat')?.value) || 'once';
     if(!t) return;
     const list = getAlarms();
-    list.push({ time: t, text, enabled: true });
+    list.push({ time: t, text, repeat, enabled: true, lastFired: null });
     setAlarms(list);
     renderAlarms();
   }
@@ -97,7 +108,8 @@ const ClockModule = (() => {
     ul.innerHTML='';
     list.forEach((a, idx) => {
       const li = createElement('li');
-      const left = createElement('div', { text: `${a.time} · ${a.text}` });
+      const repeatText = a.repeat==='daily'?'每天':(a.repeat==='weekdays'?'工作日':'一次');
+      const left = createElement('div', { text: `${a.time} · ${a.text} · ${repeatText}` });
       const toggle = createElement('button', { className:'ghost', text: a.enabled?'禁用':'启用' });
       toggle.addEventListener('click', () => { const arr=getAlarms(); arr[idx].enabled=!arr[idx].enabled; setAlarms(arr); renderAlarms(); });
       const del = createElement('button', { className:'ghost', text:'删除' });
@@ -111,12 +123,21 @@ const ClockModule = (() => {
     const cur = `${hh}:${mm}`; // fire at the minute
     if(ss !== '00') return;
     const list = getAlarms();
+    const weekday = now.getDay(); // 0 Sun - 6 Sat
+    let changed = false;
     list.forEach(a => {
-      if(a.enabled && a.time === cur){
-        try{ playBeep({ duration: 1200, frequency: 660, type:'square' }); }catch{}
-        alert(`提醒：${a.text}`);
-      }
+      if(!a.enabled) return;
+      if(a.time !== cur) return;
+      if(a.repeat === 'weekdays' && (weekday===0 || weekday===6)) return;
+      // prevent duplicate fire after refresh in same minute
+      const stamp = `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()} ${cur}`;
+      if(a.lastFired === stamp) return;
+      try{ playBeep({ duration: 1200, frequency: 660, type:'square' }); }catch{}
+      alert(`提醒：${a.text}`);
+      a.lastFired = stamp; changed = true;
+      if(a.repeat === 'once') a.enabled = false;
     });
+    if(changed) setAlarms(list);
   }
 
   return { init };
