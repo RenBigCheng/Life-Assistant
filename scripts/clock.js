@@ -29,9 +29,14 @@ const ClockModule = (() => {
 
   function parseWorldInput(text){
     const t = text.trim();
-    // Accept formats: "UTC+9", "UTC-4", or city text as label with manual offset prompt
+    // Accept formats: "UTC+9", "UTC-4", "城市 (UTC+9)" 或 "City (UTC+9)"
     const m = /^UTC([+-]?\d{1,2})$/i.exec(t);
     if(m){ return { label: `UTC${m[1]}`, offset: Number(m[1]) }; }
+    const m2 = /^(.*?)\s*[\(（]\s*UTC\s*([+-]?\d{1,2})\s*[\)）]\s*$/i.exec(t);
+    if(m2){
+      const label = m2[1].trim() || `UTC${m2[2]}`;
+      return { label, offset: Number(m2[2]) };
+    }
     // Fallback: ask for offset
     const offsetStr = prompt('请输入该城市相对UTC的小时偏移（如 +8 或 -4）：', '+8');
     const off = Number(offsetStr);

@@ -15,18 +15,68 @@
 html,body{ height:100%; }
 body{
   margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Microsoft YaHei, sans-serif;
-  background: var(--bg); color: var(--text);
+  /* 使用本地壁纸作为背景，旧浏览器将回退到纯色 var(--bg) */
+  background: var(--bg) url('./assets/windows.jpg') no-repeat center / cover fixed; color: var(--text);
 }
-.app-header{
-  position: sticky; top:0; z-index:10; backdrop-filter: saturate(180%) blur(8px);
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
-  padding:12px 16px; border-bottom:1px solid var(--border); background: color-mix(in oklab, var(--bg) 70%, transparent);
+.skip-link{ position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+/* 
+  跳转链接获得焦点时可见，提升无障碍体验
+*/
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 10px;
+  margin: 8px;
+  display: inline-block;
+  outline: 2px solid var(--primary); /* 增加可见性 */
 }
-.branding{ display:flex; align-items:center; gap:10px; }
+
+/* 
+  顶部导航栏，支持苹果和主流浏览器毛玻璃效果
+*/
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  -webkit-backdrop-filter: saturate(180%) blur(8px); /* 兼容Safari */
+  backdrop-filter: saturate(180%) blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+}
+
+/* 
+  品牌区，logo与标题横向排列
+*/
+.branding {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .branding .logo{ width:28px; height:28px; display:grid; place-items:center; border-radius:8px; background:var(--text); color:var(--bg); box-shadow: var(--shadow); }
 .tabs{ display:flex; gap:6px; flex-wrap: wrap; }
 .tab{ padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; box-shadow: var(--shadow); }
-.tab.active{ border-color: color-mix(in oklab, var(--primary) 60%, var(--border)); outline:2px solid color-mix(in oklab, var(--primary) 35%, transparent); }
+.tab.active{ border-color: var(--primary); outline:2px solid var(--primary); }
+@supports (color: color-mix(in oklab, white 50%, black)){
+  .tab.active{
+    border-color: color-mix(in oklab, var(--primary) 60%, var(--border));
+    outline:2px solid color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
+.tab:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; border-radius:10px; }
+@supports (color: color-mix(in oklab, white 50%, black)){
+  .tab:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+}
 .header-actions .ghost{ padding:8px 10px; }
 
 .app-main{ max-width:1100px; margin:24px auto; padding:0 16px; display:grid; gap:16px; }
@@ -47,8 +97,12 @@ body{
 .calendar-grid .cell .g-date{ font-weight:600; }
 .calendar-grid .cell .l-date{ font-size:12px; color:var(--subtext); }
 .calendar-grid .cell.selected{ outline:2px solid var(--primary); }
-.calendar-grid .cell.today{ border-color: color-mix(in oklab, var(--accent) 60%, var(--border)); }
+.calendar-grid .cell.today{ border-color: var(--accent); }
+@supports (color: color-mix(in oklab, white 50%, black)){
+  .calendar-grid .cell.today{ border-color: color-mix(in oklab, var(--accent) 60%, var(--border)); }
+}
 .holiday-badge{ display:inline-block; margin-top:auto; align-self:flex-start; font-size:12px; padding:2px 6px; border-radius:999px; background: color-mix(in oklab, var(--primary) 12%, var(--card)); color: var(--text); border:1px solid var(--border); }
+.term-badge{ display:inline-block; margin-top:4px; align-self:flex-start; font-size:12px; padding:2px 6px; border-radius:999px; background: color-mix(in oklab, var(--accent) 14%, var(--card)); color: var(--text); border:1px solid var(--border); }
 .memo{ margin-top:12px; display:flex; flex-direction:column; gap:8px; }
 .memo textarea{ width:100%; min-height:100px; border-radius:12px; border:1px solid var(--border); padding:10px; resize:vertical; background: var(--bg); color: var(--text); }
 
@@ -108,7 +162,13 @@ body{
 dialog{ border:none; border-radius:16px; padding:0; box-shadow: var(--shadow); }
 .settings-form{ padding:16px; display:flex; flex-direction:column; gap:12px; min-width:300px; }
 .settings-form .row{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.settings-form .row.wrap-start{ justify-content:flex-start; gap:8px; flex-wrap:wrap; }
 .dialog-actions{ display:flex; justify-content:flex-end; gap:8px; }
+
+/* Settings dialog helpers (moved from inline styles) */
+.file-import-label{ border:1px solid var(--border); padding:8px 12px; border-radius:12px; cursor:pointer; }
+.hidden-input{ display:none; }
+.danger{ color:#ef4444; }
 
 /* Responsive */
 @media (max-width: 860px){

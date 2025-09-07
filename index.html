@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>多功能生活助手</title>
+    <title>便捷生活工具</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta name="color-scheme" content="light dark">
 </head>
 <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="app-header">
         <div class="branding">
             <div class="logo" aria-hidden="true">★</div>
-            <h1>多功能生活助手</h1>
+            <h1>便捷生活工具</h1>
         </div>
         <nav class="tabs" role="tablist" aria-label="主功能切换">
             <button class="tab active" data-target="#calendar" role="tab" aria-selected="true">日历</button>
@@ -27,7 +28,7 @@
         </div>
     </header>
 
-    <main class="app-main">
+    <main id="main" class="app-main">
         <section id="calendar" class="panel active" role="tabpanel">
             <div class="panel-header">
                 <h2>日历</h2>
@@ -63,7 +64,7 @@
                 </div>
                 <div class="world-time">
                     <div class="world-add">
-                        <input id="world-city" placeholder="输入城市或时区，如 Tokyo / UTC+9" aria-label="添加世界时间">
+                        <input id="world-city" placeholder="输入城市或时区，如 Tokyo / UTC+9" aria-label="添加世界时间" list="tz-list">
                         <button id="add-world" class="primary">添加</button>
                         <select id="world-preset" aria-label="常用城市">
                             <option value="">常用城市</option>
@@ -77,6 +78,67 @@
                         </select>
                         <button id="add-world-preset" class="ghost">快速添加</button>
                     </div>
+                    <datalist id="tz-list">
+                        <option value="北京 (UTC+8)"></option>
+                        <option value="上海 (UTC+8)"></option>
+                        <option value="广州 (UTC+8)"></option>
+                        <option value="香港 (UTC+8)"></option>
+                        <option value="台北 (UTC+8)"></option>
+                        <option value="东京 (UTC+9)"></option>
+                        <option value="首尔 (UTC+9)"></option>
+                        <option value="新加坡 (UTC+8)"></option>
+                        <option value="曼谷 (UTC+7)"></option>
+                        <option value="新德里 (UTC+5)"></option>
+                        <option value="迪拜 (UTC+4)"></option>
+                        <option value="莫斯科 (UTC+3)"></option>
+                        <option value="伊斯坦布尔 (UTC+3)"></option>
+                        <option value="柏林 (UTC+1)"></option>
+                        <option value="巴黎 (UTC+1)"></option>
+                        <option value="伦敦 (UTC+0)"></option>
+                        <option value="马德里 (UTC+1)"></option>
+                        <option value="罗马 (UTC+1)"></option>
+                        <option value="约翰内斯堡 (UTC+2)"></option>
+                        <option value="内罗毕 (UTC+3)"></option>
+                        <option value="纽约 (UTC-5)"></option>
+                        <option value="多伦多 (UTC-5)"></option>
+                        <option value="芝加哥 (UTC-6)"></option>
+                        <option value="丹佛 (UTC-7)"></option>
+                        <option value="洛杉矶 (UTC-8)"></option>
+                        <option value="温哥华 (UTC-8)"></option>
+                        <option value="墨西哥城 (UTC-6)"></option>
+                        <option value="圣保罗 (UTC-3)"></option>
+                        <option value="布宜诺斯艾利斯 (UTC-3)"></option>
+                        <option value="悉尼 (UTC+10)"></option>
+                        <option value="墨尔本 (UTC+10)"></option>
+                        <option value="奥克兰 (UTC+12)"></option>
+                        <option value="檀香山 (UTC-10)"></option>
+                        <option value="火奴鲁鲁 (UTC-10)"></option>
+                        <option value="UTC+0"></option>
+                        <option value="UTC+1"></option>
+                        <option value="UTC+2"></option>
+                        <option value="UTC+3"></option>
+                        <option value="UTC+4"></option>
+                        <option value="UTC+5"></option>
+                        <option value="UTC+6"></option>
+                        <option value="UTC+7"></option>
+                        <option value="UTC+8"></option>
+                        <option value="UTC+9"></option>
+                        <option value="UTC+10"></option>
+                        <option value="UTC+11"></option>
+                        <option value="UTC+12"></option>
+                        <option value="UTC-1"></option>
+                        <option value="UTC-2"></option>
+                        <option value="UTC-3"></option>
+                        <option value="UTC-4"></option>
+                        <option value="UTC-5"></option>
+                        <option value="UTC-6"></option>
+                        <option value="UTC-7"></option>
+                        <option value="UTC-8"></option>
+                        <option value="UTC-9"></option>
+                        <option value="UTC-10"></option>
+                        <option value="UTC-11"></option>
+                        <option value="UTC-12"></option>
+                    </datalist>
                     <ul id="world-list" class="world-list" aria-live="polite"></ul>
                 </div>
                 <div class="alarm">
@@ -137,6 +199,7 @@
                 <div class="weather-controls">
                     <input id="city-input" placeholder="输入城市，如 北京">
                     <button id="fetch-weather" class="primary">查询</button>
+                    <button id="btn-locate" class="ghost" title="使用当前位置">定位</button>
                 </div>
             </div>
             <div id="weather-today" class="weather-today"></div>
@@ -155,15 +218,31 @@
                     <option value="dark">深色</option>
                 </select>
             </label>
+            <label class="row">
+                显示节日
+                <input id="opt-show-holidays" type="checkbox" checked>
+            </label>
+            <label class="row">
+                显示二十四节气
+                <input id="opt-show-terms" type="checkbox" checked>
+            </label>
+            <div class="row wrap-start">
+                <button id="btn-export" type="button" class="ghost">导出数据</button>
+                <label class="ghost file-import-label" for="input-import">
+                    导入数据
+                </label>
+                <input id="input-import" type="file" accept="application/json" class="hidden-input" />
+                <button id="btn-reset" type="button" class="ghost danger">清空数据</button>
+            </div>
             <menu class="dialog-actions">
-                <button value="cancel" class="ghost">取消</button>
-                <button value="confirm" class="primary">保存</button>
+                <button type="submit" value="cancel" class="ghost">取消</button>
+                <button type="submit" value="confirm" class="primary">保存</button>
             </menu>
         </form>
     </dialog>
 
     <footer class="app-footer">
-        <small>© 2025 多功能生活助手</small>
+        <small>© 2025 便捷生活工具</small>
     </footer>
 
     <script src="scripts/utils.js"></script>

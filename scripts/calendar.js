@@ -26,6 +26,14 @@ const CalendarModule = (() => {
     '12-25': '圣诞节'
   };
 
+  // Approximate 24 solar terms (Jieqi) by fixed month-day (note: actual date may shift by year)
+  const SOLAR_TERMS = {
+    '01-06':'小寒','01-20':'大寒','02-04':'立春','02-19':'雨水','03-06':'惊蛰','03-21':'春分',
+    '04-05':'清明','04-20':'谷雨','05-06':'立夏','05-21':'小满','06-06':'芒种','06-21':'夏至',
+    '07-07':'小暑','07-23':'大暑','08-08':'立秋','08-23':'处暑','09-08':'白露','09-23':'秋分',
+    '10-08':'寒露','10-23':'霜降','11-07':'立冬','11-22':'小雪','12-07':'大雪','12-22':'冬至'
+  };
+
   function init(){
     document.getElementById('prev-month').addEventListener('click', () => { changeMonth(-1); });
     document.getElementById('next-month').addEventListener('click', () => { changeMonth(1); });
@@ -76,6 +84,8 @@ const CalendarModule = (() => {
     gridEl().innerHTML = '';
     const memos = getMemos();
     const todayStr = ymd(new Date());
+    const showHolidays = JSON.parse(localStorage.getItem('app.opt.holidays') || 'true');
+    const showTerms = JSON.parse(localStorage.getItem('app.opt.terms') || 'true');
     cells.forEach(date => {
       const cell = createElement('div', { className:'cell' });
       if(date){
@@ -86,12 +96,19 @@ const CalendarModule = (() => {
           const l = createElement('div', { className:'l-date', text: getLunarPlaceholder(date) });
           cell.appendChild(l);
         }
-        // Holiday badge (solar)
+        // Holiday badge (solar) + 24 solar terms (approx)
         const mmdd = id.slice(5);
         const holiday = SOLAR_HOLIDAYS[mmdd];
-        if(holiday){
+        const term = SOLAR_TERMS?.[mmdd];
+        if(showHolidays && holiday){
           const badge = createElement('div', { className:'holiday-badge', text: holiday });
+          badge.title = `公历节日：${holiday}`;
           cell.appendChild(badge);
+        }
+        if(showTerms && term){
+          const tBadge = createElement('div', { className:'term-badge', text: term });
+          tBadge.title = `二十四节气：${term}`;
+          cell.appendChild(tBadge);
         }
         if(memos[id]){
           const dot = createElement('div', { className:'l-date', text:'有备忘' });
